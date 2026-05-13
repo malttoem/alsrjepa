@@ -1,0 +1,16 @@
+# Advanced optional dependencies for ALSRJEPA
+# Enable autogen integration when AutoGen is available
+autogen
+openai
+faiss-cpu
+accelerate
+datasets
+wandb
+diffusers
+pytorch-lightning
+open_clip_torch
+dgl
+torch-geometric
+dowhy
+shap
+captum

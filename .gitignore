@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.env
+.venv
+venv/
+
+# Virtual environments
+.Python
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs
+*.log
+logs/
+
+# Byte-compiled / caches
+__pycache__/
+*.pyc
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+
+# Data
+data/
+models/
+.cache/

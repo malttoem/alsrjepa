@@ -1,4 +1,6 @@
 torch>=2.0.0
+torchvision
+torchaudio
 transformers>=4.0.0
 numpy
 scipy
@@ -7,13 +9,22 @@ scikit-learn
 opencv-python
 librosa
 soundfile
-spacy
-nltk
 pandas
-faiss-cpu
-accelerate
-datasets
-wandb
+networkx
 pytest
 black
 flake8
+
+# Optional advanced dependencies (install when needed):
+# faiss-cpu
+# accelerate
+# datasets
+# wandb
+# diffusers
+# pytorch-lightning
+# open_clip_torch
+# dgl
+# torch-geometric
+# dowhy
+# shap
+# captum
