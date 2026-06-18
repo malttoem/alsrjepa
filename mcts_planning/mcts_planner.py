@@ -77,6 +77,16 @@ class MCTSPlanner(nn.Module):
         """Generate meaningful action candidates using learned policy."""
         if self.use_learned_policy and hasattr(self, 'policy_network'):
             # Use learned policy to generate diverse actions
+            # Ensure state has correct dimension (action_dim)
+            if state.dim() == 1:
+                state = state.unsqueeze(0)
+            
+            # Project state to action_dim if needed
+            if state.shape[-1] != self.action_dim:
+                if not hasattr(self, 'state_projection'):
+                    self.state_projection = nn.Linear(state.shape[-1], self.action_dim).to(state.device)
+                state = self.state_projection(state)
+            
             base_action = self.policy_network(state)
             
             # Add noise for exploration
@@ -188,6 +198,13 @@ class MCTSPlanner(nn.Module):
         """Evaluate state using value network."""
         if state.dim() > 2:
             state = state.squeeze(0)
+        
+        # Project state to action_dim if needed for value network
+        if state.shape[-1] != self.action_dim:
+            if not hasattr(self, 'value_projection'):
+                self.value_projection = nn.Linear(state.shape[-1], self.action_dim).to(state.device)
+            state = self.value_projection(state)
+        
         return self.value_network(state)
     
     def _rollout(self, state: torch.Tensor, current_depth: int) -> float:
@@ -199,7 +216,11 @@ class MCTSPlanner(nn.Module):
             action = self.generate_action_candidates(current_state, num_actions=1)[0]
             current_state = self._apply_action(current_state, action)
         
-        return self._evaluate_state(current_state).item()
+        value = self._evaluate_state(current_state)
+        # Ensure scalar output
+        if value.dim() > 0:
+            return value.mean().item()
+        return value.item()
     
     def get_plan(self) -> List[torch.Tensor]:
         """Extract planned action sequence from root to best leaf."""

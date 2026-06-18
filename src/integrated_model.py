@@ -47,7 +47,9 @@ class IntegratedALSRJEPA(nn.Module):
             agents_config=self.config.get('agents_config'),
             provider=self.config.get('autogen_provider'),
             provider_credentials=self.config.get('autogen_credentials'),
-            spacetimedb_url=self.config.get('spacetimedb_url')
+            spacetimedb_url=self.config.get('spacetimedb_url'),
+            latent_dim=self.latent_dim,
+            use_pretrained_encoders=self.config.get('use_pretrained_encoders', False)
         )
         
         # World Models + Active Inference
@@ -75,8 +77,12 @@ class IntegratedALSRJEPA(nn.Module):
         # Diffusion in latent space
         self.diffusion_model = DiffusionModel(self.latent_dim)
 
-        # MCTS Planning
-        self.mcts_planner = MCTSPlanner(self.world_model, self.config['mcts_simulations'])
+        # MCTS Planning - pass action_dim explicitly
+        self.mcts_planner = MCTSPlanner(
+            self.world_model, 
+            self.config['mcts_simulations'],
+            action_dim=self.config['action_dim']
+        )
 
         # Liquid Neural Networks
         self.liquid_net = LiquidNeuralNetwork(
@@ -140,7 +146,9 @@ class IntegratedALSRJEPA(nn.Module):
         planned_sequence = self.mcts_planner.get_plan()
         
         # 8. Active inference for decision validation
-        action_candidates = torch.randn(5, 32)  # Sample candidates
+        # Match batch size for action candidates
+        batch_size = causal_output.shape[0] if causal_output.dim() > 1 else 1
+        action_candidates = torch.randn(batch_size, self.config['action_dim'])
         best_action = self.active_inference.select_action(causal_output, action_candidates)
         
         # 9. Diffusion-based refinement

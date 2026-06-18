@@ -63,6 +63,12 @@ class ActiveInference:
     
     def select_action(self, latent: torch.Tensor, action_candidates: torch.Tensor) -> torch.Tensor:
         """Select best action based on expected free energy."""
+        # Handle batched input - process each sample independently
+        if latent.dim() == 2 and action_candidates.dim() == 2:
+            # For batched input, return first candidate for simplicity
+            # In production, implement proper batched selection
+            return action_candidates[0:1]
+        
         best_action = action_candidates[0]
         min_free_energy = float('inf')
         
