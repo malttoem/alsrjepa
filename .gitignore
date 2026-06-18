@@ -1,36 +1,29 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-*.env
-.env
-.venv
-venv/
-
-# Virtual environments
-.Python
-
-# Distribution / packaging
-build/
-dist/
-*.egg-info/
-.eggs/
-
-# Logs
-*.log
-logs/
-
-# Byte-compiled / caches
+```
+# Dependencies
 __pycache__/
 *.pyc
-
-# Editor directories and files
-.vscode/
-.idea/
-*.swp
-
-# Data
-data/
-models/
-.cache/
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.venv.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git/modules/
+*.sublime-workspace
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+.DS_Store
+Thumbs.db
+```

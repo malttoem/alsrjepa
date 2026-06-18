@@ -27,9 +27,9 @@ def test_forward_pass():
     output = model(x)
     assert output.shape == (1, 512)
 
-# Integrated model tests
+# Integrated model tests - use fallback encoder to avoid downloading models
 def test_integrated_model_creation():
-    model = IntegratedALSRJEPA()
+    model = IntegratedALSRJEPA({'use_pretrained_encoders': False})
     assert model is not None
     assert model.latent_dim == 512
 
@@ -101,7 +101,7 @@ def test_orchestrator_remote_spacetimedb_config():
 
 
 def test_integrated_model_remote_spacetimedb_url():
-    model = IntegratedALSRJEPA({'spacetimedb_url': 'https://example-spacetimedb-host'})
+    model = IntegratedALSRJEPA({'spacetimedb_url': 'https://example-spacetimedb-host', 'use_pretrained_encoders': False})
     assert model.spacetimedb.use_remote is True
     assert model.orchestrator.history.use_remote is True
 
@@ -156,7 +156,7 @@ def test_diffusion_model():
 
 def test_mcts_planning():
     wm = WorldModel(512, 32)
-    planner = MCTSPlanner(wm, num_simulations=10, depth=3)
+    planner = MCTSPlanner(wm, num_simulations=10, depth=3, action_dim=512)  # Match state dimension
     latent = torch.randn(1, 512)
     action = planner.plan(latent)
     assert action is not None
@@ -188,7 +188,8 @@ def test_integrated_forward():
         'num_agents': 2,
         'htm_levels': 2,
         'liquid_layers': 1,
-        'mcts_simulations': 5
+        'mcts_simulations': 5,
+        'use_pretrained_encoders': False
     })
     
     # Create dummy input
@@ -204,7 +205,7 @@ def test_integrated_forward():
     assert len(results['processing_metadata']['components_used']) == 11
 
 def test_component_summary():
-    model = IntegratedALSRJEPA()
+    model = IntegratedALSRJEPA({'use_pretrained_encoders': False})
     summary = model.get_component_summary()
     assert summary['total_components'] == 11
     assert len(summary['components']) == 11

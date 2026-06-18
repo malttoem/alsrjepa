@@ -1,30 +1,41 @@
+# Core Dependencies (required)
 torch>=2.0.0
-torchvision
-torchaudio
-transformers>=4.0.0
-numpy
-scipy
-matplotlib
-scikit-learn
-opencv-python
-librosa
-soundfile
-pandas
-networkx
-pytest
-black
-flake8
+torchvision>=0.15.0
+torchaudio>=2.0.0
+transformers>=4.30.0
+numpy>=1.24.0
+scipy>=1.10.0
+scikit-learn>=1.2.0
+pandas>=2.0.0
+networkx>=3.0
 
-# Optional advanced dependencies (install when needed):
-# faiss-cpu
-# accelerate
-# datasets
-# wandb
-# diffusers
-# pytorch-lightning
-# open_clip_torch
-# dgl
-# torch-geometric
-# dowhy
-# shap
-# captum
+# Optional: Pre-trained models for encoders
+open_clip_torch>=2.18.0
+
+# Development & Testing
+pytest>=7.0.0
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.0.0
+
+# Optional: Advanced features (install as needed)
+# pip install alsrjepa[advanced]
+# faiss-cpu  # Efficient similarity search
+# accelerate  # Multi-GPU training
+# datasets  # HuggingFace datasets
+# wandb  # Experiment tracking
+# diffusers  # Advanced diffusion models
+# pytorch-lightning  # Training framework
+# dgl  # Graph neural networks
+# torch-geometric  # Alternative GNN library
+# dowhy  # Causal inference
+# shap  # Model interpretability
+# captum  # Model interpretability for PyTorch
+# librosa  # Audio processing
+# soundfile  # Audio file I/O
+# opencv-python  # Computer vision
+
+# Production deployment
+# onnx  # Model export
+# onnxruntime  # Optimized inference
+# tensorrt  # NVIDIA GPU optimization (Linux only)
