@@ -13,8 +13,10 @@ class Orchestrator:
         provider: str | None = None,
         provider_credentials: dict | None = None,
         spacetimedb_url: str | None = None,
+        latent_dim: int = 512,
+        use_pretrained_encoders: bool = False,
     ):
-        self.encoder = OmniModalEncoder()
+        self.encoder = OmniModalEncoder(latent_dim=latent_dim, use_pretrained=use_pretrained_encoders)
         self.agent_system = MultiAgentSystem()
         self.a2a = A2AProtocol()
         self.autogen = AutoGenIntegration(

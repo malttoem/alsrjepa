@@ -38,6 +38,12 @@ class ExternalMemoryBank:
     
     def write(self, key: torch.Tensor, value: torch.Tensor):
         """Write key-value pair to memory."""
+        # Handle batch dimension - take first item or average
+        if key.dim() == 2:
+            key = key[0] if key.shape[0] > 1 else key.squeeze(0)
+        if value.dim() == 2:
+            value = value[0] if value.shape[0] > 1 else value.squeeze(0)
+        
         self.keys[self.write_head] = key
         self.values[self.write_head] = value
         self.write_head = (self.write_head + 1) % self.memory_size
