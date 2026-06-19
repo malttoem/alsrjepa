@@ -90,8 +90,11 @@ class EBMDiffusionHybrid(nn.Module):
     
     def integrated_generation(self, z: torch.Tensor) -> torch.Tensor:
         """Generate using both EBM and diffusion."""
-        # First pass: EBM
-        z_ebm = self.ebm.sample_langevin(z)
+        # First pass: EBM (only if training, skip during validation/inference)
+        if self.training:
+            z_ebm = self.ebm.sample_langevin(z)
+        else:
+            z_ebm = z
         
         # Second pass: Diffusion refinement
         z_final = self.diffusion_reverse(z_ebm)

@@ -1,0 +1,12 @@
+{
+  "text": [
+    {
+      "path": "data/processed/text/corpus.txt",
+      "count": 1000,
+      "type": "text"
+    }
+  ],
+  "audio": [],
+  "image": [],
+  "multimodal": []
+}
