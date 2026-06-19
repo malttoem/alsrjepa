@@ -1,0 +1,122 @@
+version: '3.8'
+
+services:
+  # GPU Training Service
+  alsrjepa-train:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    image: alsrjepa:latest-dev
+    container_name: alsrjepa-training
+    
+    # GPU support
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - CUDA_VISIBLE_DEVICES=0
+    
+    # Volumes
+    volumes:
+      - .:/workspace/alsrjepa
+      - ./checkpoints:/workspace/alsrjepa/checkpoints
+      - ./logs:/workspace/alsrjepa/logs
+      - ./data:/workspace/alsrjepa/data
+      - alsrjepa-cache:/root/.cache
+    
+    # Network
+    networks:
+      - alsrjepa-net
+    
+    # Command
+    command: >
+      python src/train.py
+      --config training_config.yaml
+      --device cuda
+    
+    # Resource limits
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+  
+  # TensorBoard visualization
+  tensorboard:
+    image: tensorflow/tensorflow:latest
+    container_name: alsrjepa-tensorboard
+    
+    ports:
+      - "6006:6006"
+    
+    volumes:
+      - ./logs/tensorboard:/logs
+    
+    command: tensorboard --logdir=/logs --host=0.0.0.0 --port=6006
+    
+    networks:
+      - alsrjepa-net
+    
+    depends_on:
+      - alsrjepa-train
+  
+  # Jupyter Lab for interactive development
+  jupyter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    image: alsrjepa:latest-dev
+    container_name: alsrjepa-jupyter
+    
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - CUDA_VISIBLE_DEVICES=0
+    
+    ports:
+      - "8888:8888"
+    
+    volumes:
+      - .:/workspace/alsrjepa
+      - ./notebooks:/workspace/alsrjepa/notebooks
+      - ./checkpoints:/workspace/alsrjepa/checkpoints
+      - ./logs:/workspace/alsrjepa/logs
+      - alsrjepa-cache:/root/.cache
+    
+    networks:
+      - alsrjepa-net
+    
+    command: >
+      jupyter lab
+      --ip=0.0.0.0
+      --port=8888
+      --allow-root
+      --no-browser
+      --NotebookApp.token=''
+      --NotebookApp.password=''
+    
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+networks:
+  alsrjepa-net:
+    driver: bridge
+
+volumes:
+  alsrjepa-cache:
+    driver: local

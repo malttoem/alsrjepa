@@ -1,0 +1,63 @@
+# ALSRJEPA Training Configuration
+# Adjust these parameters based on your hardware and training needs
+
+model:
+  latent_dim: 512
+  action_dim: 32
+  htm_levels: 3
+  liquid_layers: 2
+  mcts_simulations: 100
+  autogen_enabled: false
+
+training:
+  batch_size: 32              # Adjust based on GPU memory
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  epochs: 100
+  warmup_steps: 1000
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  seed: 42
+
+data:
+  num_samples: 10000          # Synthetic data for demo; use real data in production
+  input_dim: 768
+  val_split: 0.1
+  test_split: 0.1
+  num_workers: 4              # Number of data loader workers
+
+logging:
+  log_interval: 100           # Log metrics every N batches
+  save_interval: 1000         # Save checkpoint every N batches
+  tensorboard: true
+
+hardware:
+  use_gpu: true
+  use_mixed_precision: true   # FP16 training for faster convergence
+  distributed: false          # Multi-GPU with DDP
+  num_gpus: 1
+
+paths:
+  checkpoint_dir: ./checkpoints
+  log_dir: ./logs
+  data_dir: ./data
+
+# Optimizer settings
+optimizer:
+  name: adam
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+
+# Learning rate scheduler
+scheduler:
+  name: cosine_annealing_warm_restarts
+  T_0: 1000
+  T_mult: 2
+
+# Evaluation
+evaluation:
+  eval_interval: 500
+  metrics:
+    - mse
+    - mae
+    - cosine_similarity

@@ -1,0 +1,86 @@
+# Git and version control
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# Data (can be large)
+data/
+*.csv
+*.parquet
+*.pkl
+*.npz
+
+# Checkpoints (too large)
+checkpoints/
+*.pt
+*.pth
+
+# Logs (can be large)
+logs/
+runs/
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+notebooks/
+
+# Documentation
+docs/
+*.md
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.travis.yml
+
+# Docker
+Dockerfile.local
+docker-compose.override.yml
+
+# OS
+.env
+.env.local
+.env.*.local
+
+# Development
+test_outputs/
+temp/
+tmp/
