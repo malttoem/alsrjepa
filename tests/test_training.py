@@ -14,15 +14,16 @@ from src.integrated_model import IntegratedALSRJEPA
 class DummyDataset(torch.utils.data.Dataset):
     """Dummy dataset for testing."""
     
-    def __init__(self, size=100, input_dim=768):
+    def __init__(self, size=100, input_dim=768, latent_dim=512):
         self.size = size
         self.input_dim = input_dim
+        self.latent_dim = latent_dim
     
     def __len__(self):
         return self.size
     
     def __getitem__(self, idx):
-        return torch.randn(self.input_dim), torch.randn(512)
+        return torch.randn(self.input_dim), torch.randn(self.latent_dim)
 
 
 class TestTrainer:
@@ -170,7 +171,7 @@ class TestTrainingPipeline:
         model = IntegratedALSRJEPA(config)
         optimizer = torch.optim.Adam(model.parameters(), lr=config['learning_rate'])
         
-        dataset = DummyDataset(size=20, input_dim=768)
+        dataset = DummyDataset(size=20, input_dim=768, latent_dim=config['latent_dim'])
         dataloader = torch.utils.data.DataLoader(
             dataset,
             batch_size=config['batch_size']

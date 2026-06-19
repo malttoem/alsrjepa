@@ -2,11 +2,16 @@
 Training script for ALSRJEPA model with GPU/distributed support.
 """
 
+import sys
 import os
+from pathlib import Path
+
+# Add parent directory to path for imports
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
 import yaml
 import argparse
 import logging
-from pathlib import Path
 from datetime import datetime
 from typing import Dict, Any, Optional
 import json
@@ -220,7 +225,7 @@ class ALSRJEPATrainer:
         dataset = DummyDataset(
             num_samples=self.config['data.num_samples'],
             input_dim=self.config['data.input_dim'],
-            latent_dim=self.config['model.latent_dim']
+            latent_dim=self.config['model.latent_dim']  # Use model's latent_dim, not 512
         )
         
         total_size = len(dataset)

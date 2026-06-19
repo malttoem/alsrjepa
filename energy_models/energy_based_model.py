@@ -78,11 +78,11 @@ class EBMDiffusionHybrid(nn.Module):
         self.ebm = EnergyBasedModel(latent_dim)
         
         # Diffusion component
-        # Diffusion reverse network maps latent to a standard 512-dim output
+        # Diffusion reverse network maps latent to output with same dimension
         self.diffusion_reverse = nn.Sequential(
             nn.Linear(latent_dim, 512),
             nn.ReLU(),
-            nn.Linear(512, 512)
+            nn.Linear(512, latent_dim)  # Output must match latent_dim
         )
     
     def forward(self, z: torch.Tensor, use_ebm: bool = True) -> torch.Tensor:
