@@ -5,23 +5,24 @@ from collections import deque
 class HTMLayer(nn.Module):
     """Hierarchical Temporal Memory layer for temporal sequence processing."""
     
-    def __init__(self, input_size: int, hidden_size: int = 512, max_sequence_length: int = 100):
+    def __init__(self, input_size: int, hidden_size: int | None = None, max_sequence_length: int = 100):
         super().__init__()
         self.input_size = input_size
-        self.hidden_size = hidden_size
+        # default hidden size equals input size if not provided
+        self.hidden_size = hidden_size if hidden_size is not None else input_size
         self.max_sequence_length = max_sequence_length
         
         # Temporal pooler
-        self.temporal_pooler = nn.Linear(input_size, hidden_size)
+        self.temporal_pooler = nn.Linear(input_size, self.hidden_size)
         
         # Sequence memory
         self.sequence_memory = deque(maxlen=max_sequence_length)
         
         # Predictive cell
         self.predictor = nn.Sequential(
-            nn.Linear(hidden_size, hidden_size),
+            nn.Linear(self.hidden_size, self.hidden_size),
             nn.ReLU(),
-            nn.Linear(hidden_size, hidden_size)
+            nn.Linear(self.hidden_size, self.hidden_size)
         )
     
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -52,8 +53,9 @@ class TemporalMemoryModel(nn.Module):
     def __init__(self, input_size: int, levels: int = 3):
         super().__init__()
         self.levels = levels
+        # Use input_size/latent_dim as the hidden size for subsequent levels to remain consistent
         self.htm_layers = nn.ModuleList([
-            HTMLayer(input_size if i == 0 else 512, hidden_size=512)
+            HTMLayer(input_size if i == 0 else input_size, hidden_size=input_size)
             for i in range(levels)
         ])
     

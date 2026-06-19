@@ -25,6 +25,8 @@ class OmniModalEncoder(nn.Module):
         super().__init__()
         self.latent_dim = latent_dim
         self.use_pretrained = use_pretrained
+        # Module dict for adaptive projections from arbitrary embedding sizes to latent_dim
+        self.adaptive_text_projs = nn.ModuleDict()
         
         # Text encoding - BERT or fallback
         if use_pretrained and TRANSFORMERS_AVAILABLE:
@@ -79,10 +81,10 @@ class OmniModalEncoder(nn.Module):
         """Setup fallback text encoder when BERT unavailable."""
         self.text_tokenizer = None
         self.text_backbone = None
+        # Simple fallback: project common embedding sizes (e.g., 768) directly to latent_dim
         self.text_encoder = nn.Sequential(
-            nn.Linear(768, 512),
+            nn.Linear(768, self.latent_dim),
             nn.ReLU(),
-            nn.Linear(512, self.latent_dim),
             nn.LayerNorm(self.latent_dim)
         )
         self.has_real_text_encoder = False
@@ -156,11 +158,20 @@ class OmniModalEncoder(nn.Module):
             # Pre-computed embedding
             if text_input.dim() == 1:
                 text_input = text_input.unsqueeze(0)
-            
-            if self.has_real_text_encoder and self.text_proj:
+
+            in_dim = text_input.shape[-1]
+            # If we have a real text proj (BERT), use it when dims match
+            if self.has_real_text_encoder and hasattr(self, 'text_proj') and in_dim == 768:
                 return self.text_proj(text_input)
-            else:
-                return self.text_encoder(text_input)
+            # If tensor already matches latent_dim, assume it's already a latent vector
+            if in_dim == self.latent_dim:
+                return text_input
+            # Use or create an adaptive projection from in_dim -> latent_dim
+            key = str(in_dim)
+            if key not in self.adaptive_text_projs:
+                self.adaptive_text_projs[key] = nn.Linear(in_dim, self.latent_dim)
+            proj = self.adaptive_text_projs[key]
+            return proj(text_input)
         else:
             raise ValueError(f"Unsupported text input type: {type(text_input)}")
     

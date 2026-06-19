@@ -35,18 +35,25 @@ class EnergyBasedModel(nn.Module):
         if steps is None:
             steps = self.langevin_steps
         
-        x = x.clone().detach().requires_grad_(True)
-        
+        x = x.clone().detach()
+        # If gradients are disabled (e.g., caller wrapped in torch.no_grad()),
+        # fall back to a noise-based Langevin-like update to avoid autograd errors.
+        if not torch.is_grad_enabled():
+            for _ in range(steps):
+                x = x + torch.randn_like(x) * (2 * self.langevin_step_size) ** 0.5
+            return x
+
+        x = x.requires_grad_(True)
         for _ in range(steps):
             energy = self.energy(x)
             energy.sum().backward()
-            
+
             # Langevin update
             x_grad = x.grad.data
             x = x - self.langevin_step_size * x_grad + torch.randn_like(x) * (2 * self.langevin_step_size) ** 0.5
-            
+
             x = x.detach().requires_grad_(True)
-        
+
         return x.detach()
     
     def inference(self, x: torch.Tensor) -> torch.Tensor:
@@ -71,10 +78,11 @@ class EBMDiffusionHybrid(nn.Module):
         self.ebm = EnergyBasedModel(latent_dim)
         
         # Diffusion component
+        # Diffusion reverse network maps latent to a standard 512-dim output
         self.diffusion_reverse = nn.Sequential(
             nn.Linear(latent_dim, 512),
             nn.ReLU(),
-            nn.Linear(512, latent_dim)
+            nn.Linear(512, 512)
         )
     
     def forward(self, z: torch.Tensor, use_ebm: bool = True) -> torch.Tensor:

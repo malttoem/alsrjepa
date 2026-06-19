@@ -1,48 +1,43 @@
 # alsrjepa
 
-## Agentic Latent Space Reasoning JEPA AI
+## Agentic Latent Space Reasoning (JEPA-inspired)
 
-Este repositório apresenta uma abordagem inovadora para criar um modelo de IA omni-modal, baseado em Agent-Native Research Artifacts (ARRA), Recursive Multi-Agent Systems, Any Recon, SenseNova e principalmente JEPA. Todo o raciocínio e processamento ocorre no espaço latente antes de gerar o output, utilizando ARRA e SpaceTimeDB como inspiração para a memória.
+alsrjepa is a research-oriented codebase exploring omni-modal AI that performs reasoning in latent space. The project integrates ideas from JEPA, multi-agent recursion, Agent-Native Research Artifacts (ARRA), and SpaceTimeDB-inspired memory systems.
 
-### Características Principais
+### Key Features
 
-- **Omni-Modalidade**: Suporte a texto, áudio, vídeo, imagens, texto em imagem, vídeos com áudio, e interseções entre todas as áreas do conhecimento.
-- **Processamento no Espaço Latente**: Integração de dados de sensores com conhecimento teórico no espaço latente, antes de qualquer linguagem.
-- **Multi-Agentic Recursivo ARRA**: Uso de agentes recursivos para processamento nativo no espaço latente.
-- **Memória Inspirada em SpaceTimeDB e ARRA**: Mantém histórico do espaço latente integrado com ARRA, preservando contexto, decisões e alterações.
-- **Orquestrador no Loop**: Coordena especialistas, subespaços latentes, limites de recursão, utilizando conceitos como Knowledge Augmented Generation, Retrieval Augmented Reasoning, etc.
-- **Técnicas Avançadas**: Inclui Neural Attention Memory Models, Sliding Window Attention, Sparse Attention, Transformers 2.0, Mamba, Kolmogorov-Arnold Networks, CNN, MLP, Grid Extraction, Network Pruning, Monte Carlo Tree of Thoughts.
-- **Ações Recursivas**: A IA toma decisões, executa ações, e o resultado volta ao loop para refinamento.
-- **Semântica Intermodal**: Aproximação semântica no espaço latente (ex.: "carro" em texto, áudio e imagem se aproximam).
-- **Scope Management**: Análise de escopo para evitar complexidades desnecessárias e explosão computacional.
-- **Otimização**: Projetado para rodar em hardware de consumo ou edge computing.
-- **Provedor de Nuvem**: Usuários podem contribuir para melhorar o sistema, com versões locais optando por compartilhar dados não sensíveis.
-- **Validação com ARRA**: Revisão e validação do processo, incluindo hipóteses falhadas, para economia de recursos e melhoria da inteligência, mantendo privacidade.
+- Omni-modal: text, audio, image, and video support with cross-modal representations.
+- Latent-space-first processing: sensor data and knowledge are integrated in latent space before any natural language generation.
+- Recursive multi-agent processing (ARRA-inspired).
+- SpaceTimeDB-inspired memory and context preservation.
+- Orchestrator loop for coordinating experts, subspaces, and recursion limits.
+- Advanced techniques: attention-based memory, sparse attention, diffusion in latent space, MCTS planning, liquid networks, causal inference, and energy-based models.
+- Designed for local/edge compute with optional provider integrations.
 
-### Componentes Avançados Integrados (11 Tecnologias)
+### Integrated Components (overview)
 
-1. **World Models + Active Inference** - Simulação de mundos e inferência ativa
-2. **Neuro-Symbolic AI** - Híbrido neural-simbólico com reasoning explicável
-3. **Knowledge Graphs + GNNs** - Semântica intermodal e propagação de conhecimento
-4. **Hierarchical Temporal Memory (HTM)** - Processamento temporal em 3 níveis
-5. **Memory-Augmented Neural Networks** - Memória externa persistente
-6. **Diffusion Models em Latent Space** - Geração omni-modal
-7. **Monte Carlo Tree Search (MCTS)** - Planejamento probabilístico
-8. **Liquid Neural Networks** - Redes adaptáveis de tempo contínuo
-9. **Self-Supervised Learning** - Aprendizado massivo sem supervisão
-10. **Causal Inference Models** - Reasoning causal e counterfactual
-11. **Energy-Based Models (EBM)** - Otimização energética conjugada
+1. World Models + Active Inference
+2. Neuro-Symbolic reasoning
+3. Knowledge Graphs + GNNs
+4. Hierarchical Temporal Memory (HTM)
+5. Memory-Augmented Neural Networks
+6. Diffusion Models in Latent Space
+7. Monte Carlo Tree Search (MCTS)
+8. Liquid Neural Networks
+9. Self-Supervised Learning
+10. Causal Inference Models
+11. Energy-Based Models (EBM)
 
-### Estrutura do Projeto
+### Project Structure
 
 ```
 alsrjepa/
 ├── src/                      # Core JEPA + integrated model
-├── agents/                   # Multi-agent systems (recursivos)
-├── latent_space/             # Encoders e processamento latente
-├── orchestrator/             # Orquestrador (scope + recursão)
-├── memory/                   # Memory inspirada em SpaceTimeDB
-├── modalities/               # Handlers multimodais
+├── agents/                   # Multi-agent systems (recursive)
+├── latent_space/             # Encoders and latent processing
+├── orchestrator/             # Orchestrator (scope + recursion)
+├── memory/                   # SpaceTimeDB-inspired memory
+├── modalities/               # Multimodal handlers
 ├── world_models/             # World Models + Active Inference
 ├── neuro_symbolic/           # Neuro-Symbolic AI
 ├── knowledge_graph/          # Knowledge Graph + GNNs
@@ -53,64 +48,66 @@ alsrjepa/
 ├── liquid_networks/          # Liquid Neural Networks
 ├── causal_inference/         # Causal Inference
 ├── energy_models/            # Energy-Based Models
-├── tests/                    # Testes e validações
-├── ARCHITECTURE.md           # Documentação detalhada
-└── requirements.txt          # Dependências
+├── tests/                    # Tests and validations
+├── ARCHITECTURE.md           # Detailed architecture documentation
+└── requirements.txt          # Dependencies
 ```
 
-### Instalação
+### Installation
 
 ```bash
-# Clone o repositório
-git clone https://github.com/malttoem/alsrjepa.git
+# Clone the repository (replace <repository-url> with the project URL)
+git clone <repository-url>
 cd alsrjepa
 
-# Configure um ambiente virtual
+# Create a virtual environment
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# ou
-venv\Scripts\activate  # Windows
+source venv/bin/activate  # Linux/macOS
+# or on Windows
+venv\\Scripts\\activate
 
-# Instale as dependências principais
+# Install primary dependencies
 pip install -r requirements.txt
 
-# Instale dependências avançadas quando necessário
+# Optional / development dependencies
 pip install -r requirements-optional.txt
 pip install -r requirements-dev.txt
 ```
 
-### Uso Rápido
+### Quick Start
 
 ```python
 from src.integrated_model import IntegratedALSRJEPA
 import torch
 
-# Instancie o modelo integrado
+# Instantiate the integrated model
 model = IntegratedALSRJEPA()
 
-# Prepare input
-input_data = torch.randn(1, 768)  # Ex: embedding BERT
+# Example input (e.g. an embedding)
+input_data = torch.randn(1, 768)
 
-# Execute forward pass com todos os 11 componentes
+# Run a forward pass (example)
 results = model(input_data, modality='text')
 
-# Acesse outputs
-latent_encoding = results['latent_encoding']
-final_output = results['final_output']
-metadata = results['processing_metadata']
+# Access outputs
+latent_encoding = results.get('latent_encoding')
+final_output = results.get('final_output')
+metadata = results.get('processing_metadata')
 
-print(f"Componentes usados: {metadata['components_used']}")
+print(f"Components used: {metadata.get('components_used') if metadata else 'unknown'}")
 ```
 
-### Exemplos Adicionais
-- `examples/example_autogen_spacetimedb.py`: demonstra AutoGen/A2A routing e SpaceTimeDB-inspired storage.
-- `examples/example_integrated_autogen.py`: demonstra o modelo integrado com AutoGen task routing e execução.
-- `examples/example_provider_mode.py`: demonstra como ativar provider opcional via variáveis de ambiente.
+### Examples
 
-### Configuração AutoGen
-O ALSRJEPA roda por padrão em modo local standalone. O modo de provider externo é opcional e só é usado se o usuário fornecer credenciais.
+- `examples/example_autogen_spacetimedb.py`: AutoGen/A2A routing and SpaceTimeDB-inspired storage.
+- `examples/example_integrated_autogen.py`: Integrated model with AutoGen task routing.
+- `examples/example_provider_mode.py`: Provider mode example using environment variables.
 
-Você pode ativar a integração AutoGen no modelo com a opção `autogen_enabled`:
+### AutoGen Configuration
+
+The project runs in a local-first mode by default. External provider integrations are optional and only used when credentials are supplied.
+
+Example configuration when enabling AutoGen features:
 
 ```python
 config = {
@@ -118,7 +115,7 @@ config = {
     'action_dim': 32,
     'memory_size': 200,
     'autogen_enabled': True,
-    'spacetimedb_url': None,  # optional remote storage endpoint
+    'spacetimedb_url': None,
     'agents_config': [
         {'name': 'reasoner', 'role': 'reasoning'},
         {'name': 'vision', 'role': 'vision'},
@@ -128,8 +125,9 @@ config = {
 model = IntegratedALSRJEPA(config)
 ```
 
-### Credenciais de Provedor
-Se você quiser conectar a um provider externo, defina variáveis de ambiente:
+### Provider Credentials (optional)
+
+If you connect to an external provider, set environment variables such as:
 
 ```bash
 export ALSRJEPA_AUTOGEN_PROVIDER=openai
@@ -137,90 +135,60 @@ export ALSRJEPA_AUTOGEN_API_KEY=your_api_key_here
 export ALSRJEPA_AUTOGEN_MODEL=gpt-4.1
 ```
 
-Se essas credenciais estiverem ausentes, o sistema permanece em modo local.
+If these variables are not set, the system remains in local mode.
 
-### SpaceTimeDB Remoto Opcional
-Para habilitar armazenamento remoto inspirado em SpaceTimeDB, defina:
+### Optional Remote SpaceTimeDB
+
+To enable remote SpaceTimeDB-like storage, set:
 
 ```bash
 export ALSRJEPA_SPACETIME_DB_URL=https://example-spacetimedb-host
+export ALSRJEPA_SPACETIME_DB_HTTP=true  # enable HTTP calls to remote endpoint
 ```
 
-Por padrão, um `SPACETIME_DB_URL` configurado mantém o modo local-first e usa um stub local para evitar dependências externas. Se desejar usar chamadas HTTP reais ao endpoint remoto, habilite também:
+If a remote URL is not provided, a local SQLite backend is used by default.
+
+### Tests
 
 ```bash
-export ALSRJEPA_SPACETIME_DB_HTTP=true
-```
-
-A configuração remota é opcional. Se o URL remoto não estiver presente, o backend usa SQLite local.
-
-### Características Principais
-
-- **Omni-Modalidade**: Texto, áudio, vídeo, imagem, texto-em-imagem, áudio-em-vídeo
-- **Processamento em Latent Space**: Todo raciocínio antes de gerar output
-- **Recursão com Feedback**: Ações recursivas com validação ARRA
-- **Semântica Intermodal**: Conceitos aproximados no espaço latente
-- **Scope Management**: Análise automática de escopo para evitar complexidade desnecessária
-- **Edge Computing**: Otimizado para hardware de consumo
-- **Privacidade**: Processamento local com compartilhamento seletivo
-- **Auto-Melhoria**: Loops de aprendizado autônomo
-
-### Arquitetura
-
-Veja [ARCHITECTURE.md](ARCHITECTURE.md) para diagramas, fluxos de processamento e detalhes técnicos completos.
-
-### Testes
-
-```bash
-# Execute testes
+# Run tests
 pytest tests/ -v
 
-# Teste componente específico
+# Run a specific test
 pytest tests/test_basic.py::test_integrated_forward -v
 ```
 
-### Documentação Técnica
+### Documentation
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) - Arquitetura completa e fluxos
-- [src/integrated_model.py](src/integrated_model.py) - Integração dos 11 componentes
-- Exemplos de uso em `examples/` (em desenvolvimento)
+- See [ARCHITECTURE.md](ARCHITECTURE.md) for diagrams and detailed technical documentation.
+- Core integration: [src/integrated_model.py](src/integrated_model.py)
 
-### Contribuição
+### Contributing
 
-Contribuições são bem-vindas! Áreas de interesse:
-
-- Integração com AutoGen para sistema multi-agent
-- Backend SpaceTimeDB para histórico nativo
-- Protocolo A2A para comunicação agent-to-agent
-- Validação em hardware edge
-- Optimizações de performance
-
-Veja CONTRIBUTING.md para diretrizes.
+Contributions are welcome. Areas of interest include AutoGen integration, SpaceTimeDB backend, A2A protocol, edge validation, and performance optimizations. See CONTRIBUTING.md for guidelines.
 
 ### Roadmap
 
-- [ ] v0.2: Integração com AutoGen
-- [ ] v0.3: Backend SpaceTimeDB nativo
-- [ ] v0.4: Suporte a protocolos A2A e MCP
-- [ ] v0.5: Testes em edge devices
-- [ ] v1.0: Release estável com documentação completa
+- v0.2: AutoGen integration
+- v0.3: Native SpaceTimeDB backend
+- v0.4: A2A and MCP protocol support
+- v0.5: Edge device testing
+- v1.0: Stable release with full documentation
 
-### Licença
+### License
 
-Este projeto está sob licença [LICENÇA] - veja arquivo LICENSE para detalhes.
+This project is distributed under [LICENSE] — see the LICENSE file for details.
 
-### Referências Principais
+### References
 
-- JEPA (Meta/Yann LeCun): https://github.com/facebookresearch/jepa
-- World Models (OpenAI): https://github.com/openai/world-models
-- AutoGen (Microsoft): https://github.com/microsoft/autogen
-- Mamba (MIT): https://github.com/state-spaces/mamba
+- JEPA (Meta): https://github.com/facebookresearch/jepa
+- World Models: https://github.com/openai/world-models
+- AutoGen: https://github.com/microsoft/autogen
+- Mamba: https://github.com/state-spaces/mamba
 - SpaceTimeDB: https://github.com/clockworklabs/SpacetimeDB
-- ARRA: Agent-Native Research Artifacts (custom framework)
 
-### Contato
+### Contact
 
-- **Autor**: @malttoem
-- **Email**: [seu email]
-- **Issues**: GitHub Issues
-- **Discussões**: GitHub Discussions
+- Maintainers: Project contributors
+- Issues: GitHub Issues
+- Discussions: GitHub Discussions

@@ -159,15 +159,15 @@ alsrjepa/
 
 ## Contribuidores
 
-- **Malttoem** - Arquiteto principal
-- **Comunidade** - (em breve!)
+- Mantenedores do projeto
+- Comunidade - (em breve!)
 
 ---
 
 ## Contato & Links
 
 - 📧 Email: [TBD]
-- 🐙 GitHub: https://github.com/malttoem/alsrjepa
+-- 🐙 GitHub: <repository-url>
 - 💬 Discussions: GitHub Discussions
 - 📝 Issues: GitHub Issues
 

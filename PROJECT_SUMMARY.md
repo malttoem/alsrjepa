@@ -324,7 +324,7 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md) para:
 
 ## 📞 Contato
 
-- **GitHub**: https://github.com/malttoem/alsrjepa
+- **GitHub**: <repository-url>
 - **Issues**: GitHub Issues
 - **Email**: [TBD]
 
