@@ -213,6 +213,11 @@ class ALSRJEPATrainer:
             input_data = batch.get('input', batch.get('data'))
             modality = batch.get('modality', 'text')
             
+            # Handle case where modality might be a list (batched)
+            if isinstance(modality, (list, tuple)):
+                # Use the first modality in the batch or default to 'text'
+                modality = modality[0] if modality else 'text'
+            
             if hasattr(self.model, 'forward'):
                 outputs = self.model(input_data, modality)
                 return outputs
@@ -223,6 +228,9 @@ class ALSRJEPATrainer:
             # Assume (input, modality) or just input
             if len(batch) >= 2:
                 input_data, modality = batch[0], batch[1]
+                # Handle list modality
+                if isinstance(modality, (list, tuple)):
+                    modality = modality[0] if modality else 'text'
             else:
                 input_data = batch[0]
                 modality = 'text'
