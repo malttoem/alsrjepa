@@ -1,0 +1,263 @@
+# Configurações pré-otimizadas para diferentes cenários de treinamento
+
+# Google Colab (GPU T4 gratuito)
+colab:
+  model:
+    latent_dim: 512
+    action_dim: 32
+    htm_levels: 3
+  training:
+    batch_size: 128  # T4 com 16GB VRAM
+    learning_rate: 1e-4
+    epochs: 100
+    use_gpu: true
+    use_mixed_precision: true
+    gradient_accumulation_steps: 1
+  data:
+    num_samples: 100000  # Aprovita sessão longa
+    input_dim: 768
+    val_split: 0.1
+    test_split: 0.1
+  logging:
+    log_interval: 50
+    checkpoint_dir: /content/drive/MyDrive/alsrjepa_checkpoints
+    log_dir: /content/drive/MyDrive/alsrjepa_logs
+  hardware:
+    num_workers: 4
+    pin_memory: true
+
+# Kaggle (GPU P100 - 30h/semana)
+kaggle:
+  model:
+    latent_dim: 512
+    action_dim: 32
+    htm_levels: 3
+  training:
+    batch_size: 256  # P100 é mais poderoso
+    learning_rate: 1e-4
+    epochs: 50
+    use_gpu: true
+    use_mixed_precision: true
+    gradient_accumulation_steps: 1
+  data:
+    num_samples: 100000
+    input_dim: 768
+    val_split: 0.1
+    test_split: 0.1
+  logging:
+    log_interval: 50
+    checkpoint_dir: /kaggle/working/checkpoints
+    log_dir: /kaggle/working/logs
+  hardware:
+    num_workers: 8
+    pin_memory: true
+
+# AWS Free Tier (t3.small - CPU)
+aws_free_cpu:
+  model:
+    latent_dim: 256  # Menor para CPU
+    action_dim: 16
+    htm_levels: 2
+  training:
+    batch_size: 32
+    learning_rate: 1e-4
+    epochs: 20
+    use_gpu: false
+    use_mixed_precision: false
+    gradient_accumulation_steps: 2
+  data:
+    num_samples: 10000
+    input_dim: 768
+    val_split: 0.1
+    test_split: 0.1
+  logging:
+    log_interval: 10
+    checkpoint_dir: /home/ubuntu/alsrjepa/checkpoints
+    log_dir: /home/ubuntu/alsrjepa/logs
+  hardware:
+    num_workers: 2
+    pin_memory: false
+
+# Google Cloud Free Trial (V100 - $300 credit)
+gcp_free_v100:
+  model:
+    latent_dim: 512
+    action_dim: 32
+    htm_levels: 3
+  training:
+    batch_size: 512  # V100 é muito rápido
+    learning_rate: 1e-4
+    epochs: 200  # Muitas épocas com $300
+    use_gpu: true
+    use_mixed_precision: true
+    gradient_accumulation_steps: 1
+  data:
+    num_samples: 500000  # Dataset grande
+    input_dim: 768
+    val_split: 0.1
+    test_split: 0.1
+  logging:
+    log_interval: 100
+    checkpoint_dir: gs://alsrjepa-checkpoints/
+    log_dir: gs://alsrjepa-logs/
+  hardware:
+    num_workers: 16
+    pin_memory: true
+
+# RunPod A100 (Free trial)
+runpod_a100:
+  model:
+    latent_dim: 768  # Maior latent space
+    action_dim: 64
+    htm_levels: 4
+  training:
+    batch_size: 1024  # A100 poderoso
+    learning_rate: 5e-5
+    epochs: 500
+    use_gpu: true
+    use_mixed_precision: true
+    gradient_accumulation_steps: 1
+  data:
+    num_samples: 1000000  # Dataset enorme
+    input_dim: 768
+    val_split: 0.1
+    test_split: 0.1
+  logging:
+    log_interval: 200
+    checkpoint_dir: /workspace/checkpoints
+    log_dir: /workspace/logs
+  hardware:
+    num_workers: 32
+    pin_memory: true
+
+# Local Development (CPU ou GPU local)
+local_development:
+  model:
+    latent_dim: 256
+    action_dim: 16
+    htm_levels: 2
+  training:
+    batch_size: 16
+    learning_rate: 1e-4
+    epochs: 5
+    use_gpu: false  # Mude para true se tiver GPU
+    use_mixed_precision: false
+    gradient_accumulation_steps: 1
+  data:
+    num_samples: 1000
+    input_dim: 768
+    val_split: 0.1
+    test_split: 0.1
+  logging:
+    log_interval: 10
+    checkpoint_dir: ./checkpoints
+    log_dir: ./logs
+  hardware:
+    num_workers: 2
+    pin_memory: false
+
+# Desenvolvimento com GPU Local
+local_gpu:
+  model:
+    latent_dim: 512
+    action_dim: 32
+    htm_levels: 3
+  training:
+    batch_size: 128
+    learning_rate: 1e-4
+    epochs: 50
+    use_gpu: true
+    use_mixed_precision: true
+    gradient_accumulation_steps: 1
+  data:
+    num_samples: 50000
+    input_dim: 768
+    val_split: 0.1
+    test_split: 0.1
+  logging:
+    log_interval: 50
+    checkpoint_dir: ./checkpoints
+    log_dir: ./logs
+  hardware:
+    num_workers: 8
+    pin_memory: true
+
+# Production Scale (Multi-GPU Data Center)
+production_multi_gpu:
+  model:
+    latent_dim: 768
+    action_dim: 64
+    htm_levels: 4
+  training:
+    batch_size: 512  # Per GPU, total = batch_size * num_gpus
+    learning_rate: 1e-4
+    epochs: 1000
+    use_gpu: true
+    use_mixed_precision: true
+    gradient_accumulation_steps: 1
+    distributed: true
+    num_gpus: 8  # Use com torch.distributed
+  data:
+    num_samples: 10000000
+    input_dim: 768
+    val_split: 0.1
+    test_split: 0.1
+  logging:
+    log_interval: 500
+    checkpoint_dir: /mnt/storage/checkpoints
+    log_dir: /mnt/storage/logs
+  hardware:
+    num_workers: 64
+    pin_memory: true
+
+# Teste Rápido (Validação de Pipeline)
+test_quick:
+  model:
+    latent_dim: 128
+    action_dim: 8
+    htm_levels: 1
+  training:
+    batch_size: 8
+    learning_rate: 1e-3
+    epochs: 1
+    use_gpu: false
+    use_mixed_precision: false
+    gradient_accumulation_steps: 1
+  data:
+    num_samples: 100
+    input_dim: 768
+    val_split: 0.2
+    test_split: 0.2
+  logging:
+    log_interval: 10
+    checkpoint_dir: ./checkpoints_test
+    log_dir: ./logs_test
+  hardware:
+    num_workers: 1
+    pin_memory: false
+
+# Teste com GPU (Validação completa)
+test_gpu:
+  model:
+    latent_dim: 256
+    action_dim: 16
+    htm_levels: 2
+  training:
+    batch_size: 32
+    learning_rate: 1e-4
+    epochs: 5
+    use_gpu: true
+    use_mixed_precision: true
+    gradient_accumulation_steps: 1
+  data:
+    num_samples: 5000
+    input_dim: 768
+    val_split: 0.2
+    test_split: 0.2
+  logging:
+    log_interval: 20
+    checkpoint_dir: ./checkpoints_test
+    log_dir: ./logs_test
+  hardware:
+    num_workers: 4
+    pin_memory: true
