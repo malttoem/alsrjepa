@@ -1,0 +1,5 @@
+REMOVED: replaced binary tensorboard event with placeholder.
+
+Original filename: events.out.tfevents.1781876851.codespaces-b98028.31587.0
+
+The original file was a TensorBoard events file (binary) and should not be stored in the repo. This placeholder replaces it at the tip of the branch.
