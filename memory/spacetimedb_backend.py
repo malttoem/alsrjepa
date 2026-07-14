@@ -39,8 +39,31 @@ class SpaceTimeDBBackend:
                 self.backend_type = 'remote_stub'
         else:
             self.backend_type = 'sqlite'
-            self.conn = sqlite3.connect(db_path)
-            self.create_table()
+
+            # Attempt to connect to sqlite DB. If the file exists but is not a valid sqlite database
+            # (for example, a placeholder file), handle the DatabaseError by backing up the invalid file
+            # and creating a new empty database so tests and runtime can proceed.
+            try:
+                self.conn = sqlite3.connect(db_path)
+                self.create_table()
+            except sqlite3.DatabaseError as e:
+                warnings.warn(f"SQLite DatabaseError when opening {db_path}: {e}. Recreating a fresh database.")
+                # Backup corrupt file if it exists
+                try:
+                    if os.path.exists(db_path):
+                        corrupt_path = f"{db_path}.corrupt"
+                        os.replace(db_path, corrupt_path)
+                        warnings.warn(f"Backed up corrupt DB to {corrupt_path}")
+                except Exception as backup_err:
+                    warnings.warn(f"Failed to backup corrupt DB file: {backup_err}")
+                # Try to create a fresh database (this will create the file)
+                try:
+                    self.conn = sqlite3.connect(db_path)
+                    self.create_table()
+                except Exception as create_err:
+                    warnings.warn(f"Failed to create new SQLite DB at {db_path}: {create_err}. Falling back to in-memory DB.")
+                    self.conn = sqlite3.connect(':memory:')
+                    self.create_table()
 
     def create_table(self):
         self.conn.execute('''
