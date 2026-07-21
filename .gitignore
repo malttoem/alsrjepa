@@ -1,70 +1,57 @@
-```
-# Checkpoints and models
-checkpoints_real/
-checkpoints_realtime/
-
-# Database
-memory.db
-
-# Compiled Python files
-*.pyc
+# Ignore typical Python, data and model artifacts
+# Bytecode
 __pycache__/
+*.py[cod]
+*$py.class
 
-# Logs
-*.log
+# Virtual environments
+.venv/
+venv/
+env/
 
-# Environment files
-.env
-.env.local
-*.env.*
-
-# Editor/IDE files
+# Editor configs
 .vscode/
 .idea/
 *.swp
-*.swo
-*.tmp
+*~
 
-# Build artifacts
-dist/
-build/
-target/
+# Data / checkpoints / logs
+checkpoints/
+checkpoints_test/
+logs/
+logs_test/
+runs/
+*.log
+*.csv
+*.parquet
+*.pkl
+*.npz
 
-# Dependencies
-.venv/
-venv/
-node_modules/
+# Model weights
+*.pt
+*.pth
+*.ckpt
 
-# Coverage reports
-coverage/
-htmlcov/
-.coverage
+# Databases
+*.db
+*.sqlite
+*.sqlite3
 
-# OS generated files
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
 .DS_Store
-Thumbs.db
 
-# Compressed files
-*.zip
-*.gz
-*.tar
-*.tgz
-*.bz2
-*.xz
-*.7z
-*.rar
-*.zst
-*.lz4
-*.lzh
-*.cab
-*.arj
-*.rpm
-*.deb
-*.Z
-*.lz
-*.lzo
-*.tar.gz
-*.tar.bz2
-*.tar.xz
-*.tar.zst
-```
+# Docker
+docker-compose.override.yml
+Dockerfile.local
+
+# Testing
+.cache
+.pytest_cache/
+
+# Misc
+.env
+.env.*.local

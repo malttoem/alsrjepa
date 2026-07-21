@@ -1,0 +1,5 @@
+REMOVED: binary checkpoint replaced with placeholder.
+
+This file was present in the PR branch and contained a model checkpoint (binary). To avoid committing large model artifacts into the Git repository, the binary has been removed from the tip of this branch and replaced with this placeholder text.
+
+If you need to keep checkpoints, store them in an external storage (Google Drive, S3, GCS) and add instructions in TRAINING.md or FREE_GPU_TRAINING.md. To permanently remove this file from the repository history, run a history-rewrite (git filter-repo or BFG) followed by a force-push — instructions are in DELETION_NOTES.md.
