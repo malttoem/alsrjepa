@@ -1,0 +1,42 @@
+# Rust
+target/
+Cargo.lock
+**/*.rs.bk
+*.pdb
+
+# C++
+build/
+cmake_build/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Models and data
+models/*.onnx
+models/*.pb
+data/
+*.db
+*.sqlite
+
+# Cache
+.cache/
+*.cache
+cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Docker
+.dockerignore
