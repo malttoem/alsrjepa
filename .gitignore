@@ -1,4 +1,5 @@
-# Ignore typical Python, data and model artifacts
+# .gitignore
+
 # Bytecode
 __pycache__/
 *.py[cod]

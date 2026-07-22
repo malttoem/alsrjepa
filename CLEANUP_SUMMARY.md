@@ -1,12 +1,9 @@
-# Repository housekeeping applied to this branch
+# CLEANUP_SUMMARY
 
-- Added .gitignore to prevent future commits of models, logs, DBs, and common temp files.
-- Replaced large binary artifacts at the tip of the branch with placeholders and added DELETION_NOTES.md describing how to fully purge them from history.
+This branch contains repository housekeeping changes:
 
-What I DID NOT do in this commit:
-- I did NOT rewrite repository history (git filter-repo/BFG) because that operation requires a force-push and coordination with repository owners; I provided instructions in DELETION_NOTES.md and can prepare a script for you to run locally.
+- Added .gitignore to prevent committing model checkpoints, logs and local databases.
+- Replaced large binary artifacts at the branch tip with placeholders.
+- Added helper scripts for release creation and uploading large artifacts.
 
-Next actions I recommend (I can continue if you confirm):
-1. Run CI on the updated PR (GitHub Actions will trigger automatically for the PR). Review failures and I'll fix the code/tests as needed.
-2. If you want the binaries fully removed from history, run the git filter-repo commands (instructions included) or tell me to prepare a script.
-
+This cleanup does not rewrite the repository history. See DELETION_NOTES.md for instructions if you want to purge blobs from history.
