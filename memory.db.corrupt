@@ -1,0 +1,5 @@
+REMOVED: placeholder for memory.db
+
+This file was a SQLite database committed in the PR. It has been replaced in the branch tip by this placeholder to avoid binary databases in the repository.
+
+To fully remove this file from repository history, use git filter-repo or BFG as described in DELETION_NOTES.md.
